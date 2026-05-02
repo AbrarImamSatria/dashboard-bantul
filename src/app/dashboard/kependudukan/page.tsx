@@ -1,4 +1,4 @@
-"use client"; // Tambahkan ini kalau pakai Next.js App Router
+"use client";
 import React, { useState, useEffect } from "react";
 import { FaUsers } from "react-icons/fa";
 import { useRouter } from "next/navigation";
@@ -75,6 +75,8 @@ interface FilterComponentProps {
   tahunOptions: string[];
   kecamatanOptions: string[];
   onFilter: (tahun: string, kecamatan: string) => void;
+  initialTahun?: string;
+  initialKecamatan?: string;
 }
 
 interface ChartDashboardProps {
@@ -86,30 +88,113 @@ interface ChartDashboardProps {
   dataPekerjaan: DataPekerjaan[];
 }
 
+// X Icon Component (simple SVG)
+const XIcon = ({ size = 16 }: { size?: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
+);
+
 const FilterComponent = ({
   tahunOptions,
   kecamatanOptions,
   onFilter,
+  initialTahun = "",
+  initialKecamatan = "",
 }: FilterComponentProps) => {
-  const [tahun, setTahun] = useState<string>("");
-  const [kecamatan, setKecamatan] = useState<string>("");
+  const [tahun, setTahun] = useState<string>(initialTahun);
+  const [kecamatan, setKecamatan] = useState<string>(initialKecamatan);
+
+  // Update state ketika initialValue berubah (setelah filter diterapkan)
+  useEffect(() => {
+    setTahun(initialTahun);
+    setKecamatan(initialKecamatan);
+  }, [initialTahun, initialKecamatan]);
 
   const handleFilter = () => {
     onFilter(tahun, kecamatan);
   };
 
+  const handleReset = () => {
+    setTahun("");
+    setKecamatan("");
+    onFilter("", "");
+  };
+
+  const hasActiveFilters = tahun !== "" || kecamatan !== "";
+
   return (
     <div className="bg-[#BFD0C1] p-6 rounded-md">
-      <div className="text-lg font-bold mb-4">Filter</div>
+      <div className="flex items-center justify-between mb-4">
+        <div className="text-lg font-bold">Filter</div>
+        {hasActiveFilters && (
+          <button
+            onClick={handleReset}
+            className="flex items-center gap-1 text-sm text-gray-700 hover:text-gray-900 bg-white px-3 py-1.5 rounded border border-gray-300 transition-colors"
+          >
+            <XIcon size={16} />
+            Reset Filter
+          </button>
+        )}
+      </div>
+
+      {/* Active Filters Display */}
+      {hasActiveFilters && (
+        <div className="mb-4 flex flex-wrap gap-2">
+          {tahun && (
+            <div className="flex items-center gap-2 bg-[#6D8B74] text-white px-3 py-1.5 rounded-full text-sm">
+              <span className="font-medium">Tahun:</span>
+              <span>{tahun}</span>
+              <button
+                onClick={() => {
+                  setTahun("");
+                  onFilter("", kecamatan);
+                }}
+                className="hover:bg-[#5a7360] rounded-full p-0.5 transition-colors"
+              >
+                <XIcon size={14} />
+              </button>
+            </div>
+          )}
+          {kecamatan && (
+            <div className="flex items-center gap-2 bg-[#6D8B74] text-white px-3 py-1.5 rounded-full text-sm">
+              <span className="font-medium">Kecamatan:</span>
+              <span>{kecamatan}</span>
+              <button
+                onClick={() => {
+                  setKecamatan("");
+                  onFilter(tahun, "");
+                }}
+                className="hover:bg-[#5a7360] rounded-full p-0.5 transition-colors"
+              >
+                <XIcon size={14} />
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="flex flex-col md:flex-row gap-4">
         {/* Dropdown Tahun */}
         <div className="relative flex-1">
           <select
             value={tahun}
             onChange={(e) => setTahun(e.target.value)}
-            className="w-full h-12 pl-4 pr-10 bg-white rounded border border-gray-300 appearance-none focus:outline-none"
+            className={`w-full h-12 pl-4 pr-10 bg-white rounded border appearance-none focus:outline-none focus:ring-2 focus:ring-[#6D8B74] transition-all ${
+              tahun ? "border-[#6D8B74] font-medium" : "border-gray-300"
+            }`}
           >
-            <option value="">Tahun</option>
+            <option value="">Pilih Tahun</option>
             {tahunOptions.map((option: string) => (
               <option key={option} value={option}>
                 {option}
@@ -132,9 +217,11 @@ const FilterComponent = ({
           <select
             value={kecamatan}
             onChange={(e) => setKecamatan(e.target.value)}
-            className="w-full h-12 pl-4 pr-10 bg-white rounded border border-gray-300 appearance-none focus:outline-none"
+            className={`w-full h-12 pl-4 pr-10 bg-white rounded border appearance-none focus:outline-none focus:ring-2 focus:ring-[#6D8B74] transition-all ${
+              kecamatan ? "border-[#6D8B74] font-medium" : "border-gray-300"
+            }`}
           >
-            <option value="">Kecamatan</option>
+            <option value="">Pilih Kecamatan</option>
             {kecamatanOptions.map((option: string) => (
               <option key={option} value={option}>
                 {option}
@@ -155,9 +242,9 @@ const FilterComponent = ({
         {/* Tombol Filter */}
         <button
           onClick={handleFilter}
-          className="w-full md:w-auto bg-[#6D8B74] hover:bg-[#7cb489] text-white font-medium py-2 px-4 rounded focus:outline-none"
+          className="w-full md:w-auto bg-[#6D8B74] hover:bg-[#7cb489] text-white font-medium py-2 px-6 rounded focus:outline-none focus:ring-2 focus:ring-[#6D8B74] focus:ring-offset-2 transition-colors"
         >
-          Filter data
+          Terapkan Filter
         </button>
       </div>
     </div>
@@ -390,7 +477,17 @@ interface ApiResponse {
 const CombinedDashboard = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const [data, setData] = useState<ApiResponse>({
+
+  // State untuk menyimpan opsi dropdown
+  const [tahunOptions, setTahunOptions] = useState<string[]>([]);
+  const [kecamatanOptions, setKecamatanOptions] = useState<string[]>([]);
+  
+  // State untuk menyimpan filter yang sedang aktif
+  const [activeTahun, setActiveTahun] = useState<string>("");
+  const [activeKecamatan, setActiveKecamatan] = useState<string>("");
+
+  // State untuk menyimpan data yang sedang ditampilkan
+  const [displayData, setDisplayData] = useState<ApiResponse>({
     dashboard_data: {
       total_penduduk: 0,
       jumlah_penduduk_laki_laki: 0,
@@ -409,22 +506,49 @@ const CombinedDashboard = () => {
     kecamatan_options: [],
   });
 
-  // Fungsi untuk memuat data
-  const fetchData = async (tahun: string = "", kecamatan: string = "") => {
+  // Fungsi untuk memproses data mentah berdasarkan filter
+  const processData = (rawData: any, tahun: string, kecamatan: string) => {
+    // 1. Validasi ketersediaan Tahun
+    if (!rawData[tahun]) {
+      console.warn(`Data untuk tahun ${tahun} tidak ditemukan.`);
+      return;
+    }
+
+    // 2. Tentukan kunci wilayah. Jika kecamatan kosong, gunakan "all"
+    const wilayahKey = kecamatan && kecamatan !== "" ? kecamatan : "all";
+
+    // 3. Ambil data spesifik
+    const selectedData = rawData[tahun][wilayahKey];
+
+    if (selectedData) {
+      setDisplayData({
+        ...selectedData,
+        tahun_options: rawData.tahun_options,
+        kecamatan_options: rawData.kecamatan_options,
+      });
+    } else {
+      console.warn(`Data untuk wilayah ${wilayahKey} tidak ditemukan.`);
+    }
+  };
+
+  // Fungsi utama mengambil data
+  const fetchData = async (filterTahun?: string, filterKecamatan?: string) => {
     setLoading(true);
     try {
-      let response;
+      // Ambil seluruh JSON mentah dari API
+      const rawResponse = await kependudukanAPI.fetchKependudukanData();
 
-      if (tahun || kecamatan) {
-        response = await kependudukanAPI.fetchKependudukanByFilter(
-          tahun,
-          kecamatan
-        );
-      } else {
-        response = await kependudukanAPI.fetchKependudukanData();
-      }
+      // Simpan opsi untuk dropdown
+      setTahunOptions(rawResponse.tahun_options);
+      setKecamatanOptions(rawResponse.kecamatan_options);
 
-      setData(response);
+      // Tentukan filter default jika user belum memilih
+      const currentTahun = filterTahun || rawResponse.tahun_options[0];
+      const currentKecamatan = filterKecamatan || "";
+
+      // Proses data mentah menjadi data tampilan
+      processData(rawResponse, currentTahun, currentKecamatan);
+
       setError(null);
     } catch (err) {
       console.error("Error fetching data:", err);
@@ -434,20 +558,24 @@ const CombinedDashboard = () => {
     }
   };
 
-  // Muat data saat komponen dimount
+  // Muat data awal saat komponen dimount
   useEffect(() => {
     fetchData();
   }, []);
 
-  // Handle filter
+  // Handle filter ketika tombol diklik
   const handleFilter = (tahun: string, kecamatan: string) => {
+    // Simpan filter yang aktif
+    setActiveTahun(tahun);
+    setActiveKecamatan(kecamatan);
+    // Fetch data dengan filter
     fetchData(tahun, kecamatan);
   };
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center min-h-screen text-4xl">
-        Loading...
+      <div className="flex justify-center items-center min-h-screen text-xl font-semibold text-gray-500">
+        Loading Data Kependudukan...
       </div>
     );
   }
@@ -459,23 +587,25 @@ const CombinedDashboard = () => {
   return (
     <div className="flex flex-col gap-8 p-4 max-w-6xl mx-auto">
       {/* Baris pertama: Dashboard Cards */}
-      <DashboardCards dashboardData={data.dashboard_data} />
+      <DashboardCards dashboardData={displayData.dashboard_data} />
 
       {/* Filter Component */}
       <FilterComponent
-        tahunOptions={data.tahun_options}
-        kecamatanOptions={data.kecamatan_options}
+        tahunOptions={tahunOptions}
+        kecamatanOptions={kecamatanOptions}
         onFilter={handleFilter}
+        initialTahun={activeTahun}
+        initialKecamatan={activeKecamatan}
       />
 
       {/* Chart Dashboard */}
       <ChartDashboard
-        dataJenisKelamin={data.data_jenis_kelamin}
-        dataUsia={data.data_usia}
-        dataPendidikan={data.data_pendidikan}
-        dataPerkawinan={data.data_perkawinan}
-        dataKelahiran={data.data_kelahiran}
-        dataPekerjaan={data.data_pekerjaan}
+        dataJenisKelamin={displayData.data_jenis_kelamin}
+        dataUsia={displayData.data_usia}
+        dataPendidikan={displayData.data_pendidikan}
+        dataPerkawinan={displayData.data_perkawinan}
+        dataKelahiran={displayData.data_kelahiran}
+        dataPekerjaan={displayData.data_pekerjaan}
       />
     </div>
   );
