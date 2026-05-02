@@ -7,7 +7,7 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
+
   ResponsiveContainer,
   PieChart,
   Pie,
@@ -122,16 +122,8 @@ const JenisWisataDashboard = () => {
   const COLORS = ["#004d40", "#26a69a", "#80cbc4", "#b2dfdb"];
 
   // Custom PieChart label renderer dengan tipe yang jelas
-  const renderCustomizedLabel = ({
-    cx,
-    cy,
-    midAngle,
-    innerRadius,
-    outerRadius,
-    percent,
-    index,
-    name,
-  }: LabelProps) => {
+  const renderCustomizedLabel = (props: LabelProps) => {
+    const { cx, cy, midAngle, outerRadius, index, name } = props;
     const RADIAN = Math.PI / 180;
     const radius = outerRadius * 1.2;
     const x = cx + radius * Math.cos(-midAngle * RADIAN);
@@ -162,7 +154,7 @@ const JenisWisataDashboard = () => {
   };
 
   // Format untuk label bar pada durasi kunjungan
-  const renderDurationLabel = (props: any) => {
+  const renderDurationLabel = (props: { x: number; y: number; width: number; height: number; index: number }) => {
     const { x, y, width, height, index } = props;
     const item = durasiData[index];
 
@@ -181,7 +173,7 @@ const JenisWisataDashboard = () => {
   };
 
   // Format untuk label bar pada rating
-  const renderRatingLabel = (props: any) => {
+  const renderRatingLabel = (props: { x: number; y: number; width: number; height: number; value: number }) => {
     const { x, y, width, height, value } = props;
 
     return (

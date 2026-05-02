@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { FaChevronDown } from "react-icons/fa";
 import Link from "next/link";
-import Image from 'next/image'
+
 
 const Navbar = () => {
   const [isDashboardOpen, setIsDashboardOpen] = useState(false);

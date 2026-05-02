@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { FaChartPie, FaUsers } from "react-icons/fa";
+import { FaUsers } from "react-icons/fa";
 import { useRouter } from "next/navigation";
 
 const MenuKepegawaian = () => {

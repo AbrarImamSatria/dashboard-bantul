@@ -312,22 +312,6 @@ const TowerLocationMap = () => {
 
 // Main Component
 export default function HalamanMenara() {
-  const [activePage, setActivePage] = useState("peta");
-
-  // Import your breadcrumb component here
-  // Assuming you already have this component ready
-  // import Breadcrumb from 'path-to-your-breadcrumb-component';
-
-  const renderContent = () => {
-    switch (activePage) {
-      case "statik":
-        return <div className="p-4">Halaman Statik Menara</div>;
-      case "peta":
-      default:
-        return <TowerLocationMap />;
-    }
-  };
-
   return (
     <div className="bg-[#F7F7F3] min-h-screen">
       <MenuMenara />
@@ -335,7 +319,7 @@ export default function HalamanMenara() {
         <Breadcrumb />
         <JudulHalaman />
       </div>
-      {renderContent()}
+      <TowerLocationMap />
     </div>
   );
 }

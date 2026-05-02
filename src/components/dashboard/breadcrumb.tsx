@@ -2,7 +2,7 @@
 import React, { useMemo } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { FaHome } from "react-icons/fa";
+
 
 // Define breadcrumb path segments and their display names
 const pathMap: Record<string, string> = {
@@ -55,7 +55,7 @@ const Breadcrumb = () => {
         <span>Home</span>
       </Link>
       
-      {breadcrumbs.map((item, index) => (
+      {breadcrumbs.map((item) => (
         <React.Fragment key={item.path}>
           <span className="mx-2">&gt;</span>
           {item.isLast ? (

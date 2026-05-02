@@ -128,16 +128,8 @@ const PariwisataDashboard = () => {
 
   const COLORS = ["#004d40", "#26a69a", "#80cbc4", "#b2dfdb"];
 
-  const renderCustomizedLabel = ({
-    cx,
-    cy,
-    midAngle,
-    innerRadius,
-    outerRadius,
-    percent,
-    index,
-    name,
-  }: LabelProps) => {
+  const renderCustomizedLabel = (props: LabelProps) => {
+    const { cx, cy, midAngle, outerRadius, index, name } = props;
     const RADIAN = Math.PI / 180;
     const radius = outerRadius * 1.2;
     const x = cx + radius * Math.cos(-midAngle * RADIAN);

@@ -13,7 +13,7 @@ import {
 import MenuKepegawaian from "@/components/kepegawaian/MenuKepegawaian";
 import Breadcrumb from "@/components/dashboard/breadcrumb";
 
-export interface JenisKelamin {
+interface JenisKelamin {
   nama: string;
   Perempuan: number;
   "Laki-laki": number;
@@ -22,19 +22,19 @@ export interface JenisKelamin {
   persentaseLaki: string;
 }
 
-export interface DataUsiaPendidikan {
+interface DataUsiaPendidikan {
   nama: string;
   nilai: number;
 }
 
-export interface JenisKelaminTotal {
+interface JenisKelaminTotal {
   "Laki-laki": number;
   Perempuan: number;
   persentaseLaki: string;
   persentasePerempuan: string;
 }
 
-export interface Summary {
+interface Summary {
   totalASN: number;
   totalPNS: number;
   totalPPPK: number;
@@ -43,25 +43,16 @@ export interface Summary {
   distribusiJenisKelaminTotal: JenisKelaminTotal;
 }
 
-export interface ApiData {
+interface ApiData {
   distribusiJenisKelamin: JenisKelamin[];
   distribusiUsia: DataUsiaPendidikan[];
   distribusiPendidikan: DataUsiaPendidikan[];
   summary: Summary;
 }
 
-export interface PropsLabel {
-  cx: number;
-  cy: number;
-  midAngle: number;
-  innerRadius: number;
-  outerRadius: number;
-  percent: number;
-  index: number;
-  nama: string;
-}
 
-export const WARNA = ["#004d40", "#80cbc4"];
+
+
 
 const JudulHalaman = () => {
   return (
@@ -263,7 +254,6 @@ const Dashboard = () => {
     distribusiJenisKelamin,
     distribusiUsia,
     distribusiPendidikan,
-    summary,
   } = data;
 
   return (

@@ -117,6 +117,7 @@ const JudulHalaman = () => {
 };
 
 interface BarChartComparisonProps {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   data: any[];
   title: string;
   domain: number[];
@@ -197,6 +198,7 @@ const BarChartComparison = ({
 };
 
 interface DistribusiBarChartProps {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   data: any[];
   title: string;
   color: string;
@@ -279,16 +281,8 @@ const PieChartComparison = ({
   colors, 
   title 
 }: PieChartComparisonProps) => {
-  const renderCustomizedLabel = ({
-    cx,
-    cy,
-    midAngle,
-    innerRadius,
-    outerRadius,
-    percent,
-    index,
-    name,
-  }: LabelProps) => {
+  const renderCustomizedLabel = (props: LabelProps) => {
+    const { cx, cy, midAngle, outerRadius, index } = props;
     const RADIAN = Math.PI / 180;
     const radius = outerRadius * 1.2;
     const x = cx + radius * Math.cos(-midAngle * RADIAN);
@@ -366,12 +360,14 @@ const PieChartComparison = ({
 };
 
 const COLORS = ["#004d40", "#80cbc4"];
-const HEALTH_COLORS = ["#004d40", "#26a69a", "#80cbc4", "#b2dfdb"];
-const TECH_COLORS = ["#004d40", "#00796b", "#4db6ac", "#80cbc4"];
+// Colors reserved for future use
+// const HEALTH_COLORS = ["#004d40", "#26a69a", "#80cbc4", "#b2dfdb"];
+// const TECH_COLORS = ["#004d40", "#00796b", "#4db6ac", "#80cbc4"];
 
 const CombinedDetailDashboard = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [data, setData] = useState<any>(null);
 
   useEffect(() => {
@@ -382,6 +378,7 @@ const CombinedDetailDashboard = () => {
         setData(apiData);
         setLoading(false);
       } catch (err) {
+        console.error(err);
         setError("Gagal memuat data. Silakan coba lagi nanti.");
         setLoading(false);
       }
@@ -426,6 +423,7 @@ const CombinedDetailDashboard = () => {
   ];
 
   // Prepare data for PieChart
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const formattedData = data.perbandinganPNSdanPPPK.map((item: any) => ({
     ...item,
     value: Number(item.value),

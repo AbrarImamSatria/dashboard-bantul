@@ -109,7 +109,7 @@ const DashboardPariwisata = () => {
 
         // Format data untuk objek wisata
         const formattedDataObjekWisata: ObjekWisata[] =
-          data.jumlah_pengunjung_objek_wisata_bantul.map((wisata: any) => ({
+          data.jumlah_pengunjung_objek_wisata_bantul.map((wisata: { nama: string; jumlah_pengunjung: Record<string, number> }) => ({
             nama: wisata.nama,
             pengunjung: wisata.jumlah_pengunjung["2023"],
           }));

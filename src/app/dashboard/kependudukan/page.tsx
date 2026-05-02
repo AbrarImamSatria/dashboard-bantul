@@ -1,8 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { FaUsers } from "react-icons/fa";
-import { useRouter } from "next/navigation";
-import { ReactElement } from "react";
+
 import MenuKependudukan from "@/components/kependudukan/MenuKependudukan";
 import {
   PieChart,
@@ -15,7 +14,7 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
+
   ResponsiveContainer,
   Cell,
 } from "recharts";
@@ -24,11 +23,7 @@ import {
 import kependudukanAPI from "@/services/kependudukan/homeKependudukan";
 
 // Define interfaces for type safety
-interface DataItem {
-  name: string;
-  value: number;
-  percentage: string;
-}
+
 
 interface DashboardData {
   total_penduduk: number;
@@ -507,6 +502,7 @@ const CombinedDashboard = () => {
   });
 
   // Fungsi untuk memproses data mentah berdasarkan filter
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const processData = (rawData: any, tahun: string, kecamatan: string) => {
     // 1. Validasi ketersediaan Tahun
     if (!rawData[tahun]) {
@@ -561,6 +557,7 @@ const CombinedDashboard = () => {
   // Muat data awal saat komponen dimount
   useEffect(() => {
     fetchData();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Handle filter ketika tombol diklik

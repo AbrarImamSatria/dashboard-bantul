@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { FaUsers, FaChartPie } from "react-icons/fa";
+import { FaUsers } from "react-icons/fa";
 import { getHomeKepegawaianData } from "@/services/kepegawaian/homeKepegawaian.js";
 import MenuKepegawaian from "@/components/kepegawaian/MenuKepegawaian";
 import {
@@ -17,6 +17,7 @@ import {
 
 // Interface untuk props komponen
 interface BarChartCardProps {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   data: any[];
   title: string;
   yMax: number;
@@ -35,6 +36,7 @@ interface GenderData {
 }
 
 interface GenderDistributionCardProps {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   data: any[];
   genderData: GenderData;
   yMax: number;
@@ -199,16 +201,8 @@ const GenderDistributionCard = ({
 
 // Komponen PieChartCard
 const PieChartCard = ({ data, colors }: PieChartCardProps) => {
-  const renderCustomizedLabel = ({
-    cx,
-    cy,
-    midAngle,
-    innerRadius,
-    outerRadius,
-    percent,
-    index,
-    name,
-  }: LabelProps) => {
+  const renderCustomizedLabel = (props: LabelProps) => {
+    const { cx, cy, midAngle, outerRadius, index, name } = props;
     const RADIAN = Math.PI / 180;
     const radius = outerRadius * 1.2;
     const x = cx + radius * Math.cos(-midAngle * RADIAN);
@@ -315,6 +309,7 @@ const DashboardCards = ({ cardData }: DashboardCardsProps) => {
 const CombinedDashboard = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [dashboardData, setDashboardData] = useState<any>(null);
 
   useEffect(() => {

@@ -14,10 +14,8 @@ const COLORS_STUNTING = ["#00695c", "#80cbc4"];
 
 const JudulHalaman = ({
   kabupaten,
-  tahun,
 }: {
   kabupaten: string;
-  tahun: number;
 }) => {
   return (
     <div className="px-4 py-2">
@@ -52,6 +50,7 @@ const PieChartCard = ({
   colors,
 }: {
   title: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   data: any[];
   colors: string[];
 }) => (
@@ -146,7 +145,7 @@ const HalamanPengukuranContent = () => {
   return (
     <div className="max-w-6xl mx-auto pt-3">
       <Breadcrumb />
-      <JudulHalaman kabupaten={data.kabupaten} tahun={data.tahun} />
+      <JudulHalaman kabupaten={data.kabupaten} />
       <div className="pb-9 p-4">
         {/* Card Statistics */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">

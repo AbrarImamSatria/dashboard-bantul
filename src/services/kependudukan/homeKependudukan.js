@@ -12,6 +12,8 @@ export const fetchKependudukanData = async () => {
   }
 };
 
-export default {
+const kependudukanAPI = {
   fetchKependudukanData
 };
+
+export default kependudukanAPI;
